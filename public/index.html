@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NUVEM — Seu Drive na Nuvem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #11151d;
+      --surface-2: #161c28;
+      --text: #e8ecf1;
+      --text-muted: #8899aa;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59,130,246,0.25);
+      --border: rgba(255,255,255,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 2.5rem 2rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 60%, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p {
+      margin-top: 0.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    main {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      flex: 1;
+    }
+    .upload-card {
+      background: linear-gradient(180deg, #11151d 0%, #0f1218 100%);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+      margin-bottom: 2rem;
+      transition: transform 0.15s ease;
+    }
+    .upload-card:hover { transform: translateY(-2px); }
+    .upload-card input[type="file"] {
+      display: none;
+    }
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .upload-label:hover { background: #2563eb; transform: scale(1.03); }
+    .upload-label svg { width: 18px; height: 18px; }
+    .upload-card form { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .upload-card button[type="submit"] {
+      padding: 0.75rem 1.25rem;
+      background: #fff;
+      color: #0b0f14;
+      border: none;
+      border-radius: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .upload-card button[type="submit"]:hover { background: #e8ecf1; }
+    .file-name { color: var(--text-muted); font-size: 0.85rem; min-width: 200px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      border-color: rgba(59,130,246,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+    .card img.preview {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #161c28, #0f1218);
+    }
+    .card .name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+    .card .meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+    .card .actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .card a.btn, .card button.btn {
+      flex: 1;
+      text-align: center;
+      padding: 0.4rem 0.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+      cursor: pointer;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .card a.btn:hover { border-color: var(--accent); color: var(--accent); }
+    .card button.btn:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.08); }
+
+    .empty {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+    }
+    .empty svg { width: 48px; height: 48px; opacity: 0.4; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NUVEM</h1>
+    <p>Seu drive pessoal. Simples, rápido e direto.</p>
+  </header>
+
+  <main>
+    <section class="upload-card" aria-label="Enviar arquivo">
+      <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="file" class="upload-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          Escolher arquivo
+        </label>
+        <input type="file" id="file" name="file" onchange="document.getElementById('filename').textContent = ' ' + this.files[0]?.name; this.form.querySelector('button').disabled = !this.files[0]" required>
+        <span id="filename" class="file-name"></span>
+        <button type="submit" disabled>Enviar</button>
+      </form>
+    </section>
+
+    <section aria-label="Arquivos armazenados">
+      <div id="file-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <script>
+    async function loadFiles() {
+      const res = await fetch('/api/files');
+      const files = await res.json();
+      const grid = document.getElementById('file-grid');
+      if (files.length === 0) {
+        grid.innerHTML = `
+          <div class="empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <h3>Nenhum arquivo ainda</h3>
+            <p>Envie algo e ele aparecerá aqui.</p>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = files.map(f => {
+        const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f.name);
+        const preview = isImage ? `<img class="preview" src="/uploads/${f.name}" alt="${f.name}" loading="lazy">` : `<div style="height:140px;border-radius:0.5rem;background:linear-gradient(135deg,#161c28,#0f1218);display:flex;align-items:center;justify-content:center;color:#8899aa;font-size:0.8rem;">Arquivo</div>`;
+        return `
+        <article class="card">
+          ${preview}
+          <div class="name" title="${f.name}">${f.name}</div>
+          <div class="meta">${(f.size / 1024 / 1024).toFixed(2)} MB • ${new Date(f.uploaded).toLocaleString('pt-BR')}</div>
+          <div class="actions">
+            <a class="btn" href="/uploads/${f.name}" download>Download</a>
+            <button class="btn" onclick="deleteFile('${f.name}', this)">Excluir</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    async function deleteFile(name, btn) {
+      if (!confirm('Excluir "' + name + '"?')) return;
+      await fetch('/api/files/' + name, { method: 'DELETE' });
+      btn.closest('.card').remove();
+      loadFiles();
+    }
+
+    loadFiles();
+  </script>
+</body>
+</html>
