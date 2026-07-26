@@ -1,0 +1,14 @@
+{
+  "name": "NUVEM - Sobrevivência 3D",
+  "short_name": "NUVEM",
+  "description": "Jogo 3D PWA de sobrevivência zumbi para navegador.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#08111f",
+  "theme_color": "#111827",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
