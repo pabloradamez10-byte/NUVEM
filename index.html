@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="NUVEM: jogo 3D PWA de sobrevivência zumbi para navegador." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <title>NUVEM - Sobrevivência 3D</title>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game"></canvas>
+
+    <section id="start-screen" class="overlay">
+      <div class="panel hero-panel">
+        <h1>NUVEM</h1>
+        <p class="subtitle">Sobrevivência zumbi 3D em PWA, direto no navegador.</p>
+        <p>
+          Explore, saqueie casas e carros, fabrique ferramentas, construa abrigo,
+          controle fome/sede e sobreviva a noites cada vez mais perigosas.
+        </p>
+        <button id="start-button" class="primary">Jogar agora</button>
+        <button id="continue-button">Continuar save</button>
+        <details>
+          <summary>Controles</summary>
+          <ul>
+            <li><b>WASD</b> mover · <b>Mouse</b> câmera/mira · <b>Shift</b> correr</li>
+            <li><b>E</b> saquear/interagir · <b>Botão esquerdo</b> atacar</li>
+            <li><b>I</b> inventário/crafting · <b>B</b> modo construção</li>
+            <li><b>1</b> bastão · <b>2</b> machado · <b>3</b> kit médico · <b>Esc</b> solta o mouse</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="hud" class="hud hidden" aria-live="polite">
+      <div class="top-left">
+        <div class="brand">NUVEM</div>
+        <div id="objective">Objetivo: encontre suprimentos antes do anoitecer.</div>
+        <div id="prompt" class="prompt"></div>
+      </div>
+      <div class="top-right">
+        <div id="clock">Dia 1 · 08:00</div>
+        <div id="weather">Tempo limpo</div>
+      </div>
+      <div class="bars">
+        <label>Vida <span id="health-text"></span><meter id="health" max="100" value="100"></meter></label>
+        <label>Fome <span id="hunger-text"></span><meter id="hunger" max="100" value="10"></meter></label>
+        <label>Sede <span id="thirst-text"></span><meter id="thirst" max="100" value="10"></meter></label>
+        <label>Estamina <span id="stamina-text"></span><meter id="stamina" max="100" value="100"></meter></label>
+      </div>
+      <div id="hotbar" class="hotbar"></div>
+      <div id="message-log" class="message-log"></div>
+    </section>
+
+    <section id="inventory" class="drawer hidden">
+      <header>
+        <h2>Inventário & Crafting</h2>
+        <button id="close-inventory">Fechar</button>
+      </header>
+      <div class="drawer-grid">
+        <div>
+          <h3>Mochila</h3>
+          <div id="inventory-list" class="list"></div>
+        </div>
+        <div>
+          <h3>Receitas</h3>
+          <div id="crafting-list" class="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-over" class="overlay hidden">
+      <div class="panel">
+        <h2>Você morreu.</h2>
+        <p id="summary"></p>
+        <button id="restart-button" class="primary">Recomeçar</button>
+      </div>
+    </section>
+
+    <noscript>Ative JavaScript para jogar NUVEM.</noscript>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>
